@@ -1,0 +1,41 @@
+node_modules
+logs/
+.serena/
+.claude/
+CLAUDE.md
+
+# Config files with sensitive data (keep .example files)
+config.json
+provider_pools.json
+custom_models.json
+plugins.json
+fetch_system_prompt.txt
+input_system_prompt.txt
+token-store.json
+usage-cache.json
+market.json
+AGENTS.md
+
+# OAuth credentials - never push these
+*_oauth_creds.json
+*-auth-token.json
+*_codex-*.json
+configs/gemini/
+configs/antigravity/
+configs/codex/
+
+# Plugin keys
+api-potluck-keys.json
+api-potluck-data.json
+model-usage-stats.json
+
+# Web UI password
+configs/pwd
+
+# User plugins
+src/plugins-user/
+
+# OS
+.DS_Store
+Thumbs.db
+

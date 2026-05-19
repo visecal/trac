@@ -1,0 +1,39 @@
+[Unit]
+Description=AIClient2API Translation Server
+Documentation=https://github.com/justlovemaki/AIClient-2-API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=aiclient
+Group=aiclient
+WorkingDirectory=/opt/aiclient2api
+
+# Main process
+ExecStart=/usr/bin/node src/core/master.js
+ExecReload=/bin/kill -HUP $MAINPID
+
+# Restart policy
+Restart=always
+RestartSec=5
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+# Environment
+Environment=NODE_ENV=production
+Environment=NODE_OPTIONS=--max-old-space-size=512
+
+# Security hardening
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectHome=read-only
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=aiclient2api
+
+[Install]
+WantedBy=multi-user.target
